@@ -1,0 +1,38 @@
+<main>
+  <div class="container">
+    <% if (user) { %>
+    <a href="/products/create" class="btn-action">Add Product</a>
+    <% } %>
+
+    <div class="product-grid">
+      <% products.forEach(p => { %>
+      <div class="product-card">
+        <h3><%= p.name %></h3>
+        <p><strong>Giá:</strong> <%= p.price %></p>
+        <p>
+          <strong>Nhà cung cấp:</strong> <%= p.supplier ? p.supplier.name :
+          "N/A" %>
+        </p>
+        <% if (user) { %>
+        <div class="actions">
+          <a href="/products/<%= p._id %>/edit" class="btn-action">Edit</a>
+          <form
+            action="/products/<%= p._id %>/delete"
+            method="POST"
+            style="display: inline"
+          >
+            <button
+              type="submit"
+              class="btn-delete"
+              onclick="return confirm('Are you sure?')"
+            >
+              Delete
+            </button>
+          </form>
+        </div>
+        <% } %>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</main>

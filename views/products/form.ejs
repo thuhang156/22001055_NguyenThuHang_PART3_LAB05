@@ -1,0 +1,27 @@
+<main>
+    <div class="container">
+        <h2>
+            <%= product && product._id ? "Chỉnh sửa sản phẩm" : "Thêm sản phẩm" %>
+        </h2>
+    
+        <form action="<%= product && product._id ? '/products/' + product._id + '/edit' : '/products/create' %>" method="POST">
+            <input type="text" name="name" placeholder="Tên sản phẩm" value="<%= product.name || '' %>" required>
+            <br>
+            <input type="number" name="price" placeholder="Giá" value="<%= product.price || '' %>" required>
+            <br>
+            <input type="number" name="quantity" placeholder="Số lượng" value="<%= product.quantity || '' %>">
+            <br>
+            <textarea name="description" placeholder="Mô tả"><%= product.description || '' %></textarea>
+            <br>
+            <select name="supplier" required>
+            <% suppliers.forEach(s => { %>
+              <option value="<%= s._id %>" <%= product.supplier && product.supplier.toString() === s._id.toString() ? "selected" : "" %>>
+                <%= s.name %>
+              </option>
+            <% }) %>
+          </select>
+            <br>
+            <button type="submit">Lưu</button>
+        </form>
+    </div>
+</main>
